@@ -8,15 +8,15 @@ Para ejecutar el programa debes pasar los parámetros en la forma `clave=valor`.
 
 - Ejecutar con símbolos numéricos para tropas:  
   ```bash
-  java -jar target/marchofthelegion-1.0-SNAPSHOT.jar a=i t=n u=1,1,2,3,5 f=6
+  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=n u=1,1,2,3,5 f=6
 
 - Ejecutar con símbolos  símbolos de caracteres para tropas: 
   ```bash
-  java -jar target/marchofthelegion-1.0-SNAPSHOT.jar a=i t=c u=1,1,2,3,5 f=6
+  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=c u=1,1,2,3,5 f=6
 
 - Ejecutar que genera error parámetros inválidos:
   ```bash
-  java -jar target/marchofthelegion-1.0-SNAPSHOT.jar a=1 t= r=12345
+  java -jar target/legion-1.0-SNAPSHOT.jar a=1 t= r=12345
 
 
 ## Parametros

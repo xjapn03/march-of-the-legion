@@ -8,7 +8,6 @@ com\capstone\cli\CommandLineManager.class
 com\capstone\cli\ProjectConfig.class
 Troops.class
 com\capstone\models\troops\Tank.class
-com\capstone\models\troops\TroopFactory$1.class
 com\capstone\engine\sorting\QuickSort.class
 com\capstone\models\troops\Infantry.class
 com\capstone\engine\sorting\InsertionSort.class

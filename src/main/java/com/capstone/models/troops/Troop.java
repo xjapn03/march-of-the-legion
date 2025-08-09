@@ -1,6 +1,6 @@
 package com.capstone.models.troops;
 
-public abstract class Troop {
+public abstract class Troop implements Comparable<Troop> {
     private final String type;   
     private final int strength;
     private final int health;
@@ -71,5 +71,10 @@ public abstract class Troop {
     @Override
     public String toString() {
         return String.valueOf(getSymbol());
+    }
+
+    @Override
+    public int compareTo(Troop other) {
+        return Character.compare(this.getSymbol(), other.getSymbol());
     }
 }

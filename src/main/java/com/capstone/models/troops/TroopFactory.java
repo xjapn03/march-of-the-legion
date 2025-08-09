@@ -30,20 +30,6 @@ public class TroopFactory {
         return troops;
     }
 
-    private static Troop overrideSymbol(Troop original, char customSymbol) {
-        return new Troop(
-                original.getType(),
-                original.getStrength(),
-                original.getHealth(),
-                original.getRange()
-        ) {
-            @Override
-            public char getSymbol() {
-                return customSymbol;
-            }
-        };
-    }
-
     public static List<Troop> createTroops(ProjectConfig config) {
         return generateTroops(config.units(), config.type());
     }

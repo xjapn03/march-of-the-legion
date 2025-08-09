@@ -9,7 +9,7 @@ public class MergeSort implements ISort {
     @Override
     public List<Troop> sort(List<Troop> troops) {
         if (troops.size() <= 1) {
-            return troops;
+            return new ArrayList<>(troops);
         }
 
         int mid = troops.size() / 2;
@@ -27,7 +27,7 @@ public class MergeSort implements ISort {
         int i = 0, j = 0;
 
         while (i < left.size() && j < right.size()) {
-            if (left.get(i).getStrength() <= right.get(j).getStrength()) {
+            if (left.get(i).compareTo(right.get(j)) <= 0) {
                 merged.add(left.get(i++));
             } else {
                 merged.add(right.get(j++));
