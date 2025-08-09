@@ -22,7 +22,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.capstone.Main</mainClass>
+                            <mainClass>Troops</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

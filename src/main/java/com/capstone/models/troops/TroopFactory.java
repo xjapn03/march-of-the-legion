@@ -20,9 +20,10 @@ public class TroopFactory {
 
         if ("n".equalsIgnoreCase(type)) {
             char current = '1';
-            for (int i = 0; i < troops.size(); i++) {
-                Troop original = troops.get(i);
-                troops.set(i, overrideSymbol(original, current++));
+            for (Troop troop : troops) {
+                troop.setSymbol(current);
+                current++;
+                if (current > '9') current = '1';
             }
         }
 

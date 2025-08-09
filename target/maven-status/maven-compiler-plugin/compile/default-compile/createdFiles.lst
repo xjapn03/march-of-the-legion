@@ -1,12 +1,12 @@
 com\capstone\models\troops\Commander.class
 com\capstone\models\troops\Troop.class
-com\capstone\Main.class
 com\capstone\engine\sorting\BubbleSort.class
 com\capstone\models\troops\Medic.class
 com\capstone\models\Battlefield.class
 com\capstone\models\troops\Sniper.class
 com\capstone\cli\CommandLineManager.class
 com\capstone\cli\ProjectConfig.class
+Troops.class
 com\capstone\models\troops\Tank.class
 com\capstone\models\troops\TroopFactory$1.class
 com\capstone\engine\sorting\QuickSort.class

@@ -1,11 +1,10 @@
-package com.capstone;
 import java.util.List;
 import com.capstone.cli.*;
 import com.capstone.models.troops.*;
 import com.capstone.models.*;
 import com.capstone.engine.sorting.*;
 
-public class Main {
+public class Troops {
     public static void main(String[] args) {
         try {
             CommandLineManager cli = new CommandLineManager();

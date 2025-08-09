@@ -5,6 +5,7 @@ public abstract class Troop {
     private final int strength;
     private final int health;
     private final int range;
+    protected char symbol;
 
     private int initialRow;
     private int initialCol;
@@ -16,6 +17,7 @@ public abstract class Troop {
         this.strength = strength;
         this.health = health;
         this.range = range;
+        this.symbol = '?';
     }
 
     public String getType() {
@@ -58,10 +60,16 @@ public abstract class Troop {
         this.shortName = shortName;
     }
 
-    public abstract char getSymbol();
+    public char getSymbol() {
+        return symbol;
+    }
+
+    public void setSymbol(char symbol) {
+        this.symbol = symbol;
+    }
 
     @Override
     public String toString() {
-        return getSymbol() + "";
+        return String.valueOf(getSymbol());
     }
 }
