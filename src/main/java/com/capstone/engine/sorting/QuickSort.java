@@ -7,26 +7,28 @@ import java.util.ArrayList;
 public class QuickSort implements ISort {
 
     @Override
-    public List<Troop> sort(List<Troop> troops) {
+    public List<Troop> sort(List<Troop> troops, String orientation) {
+        boolean descending = "s".equalsIgnoreCase(orientation) || "e".equalsIgnoreCase(orientation);
         List<Troop> sorted = new ArrayList<>(troops);
-        quickSort(sorted, 0, sorted.size() - 1);
+        quickSort(sorted, 0, sorted.size() - 1, descending);
         return sorted;
     }
 
-    private void quickSort(List<Troop> troops, int low, int high) {
+    private void quickSort(List<Troop> troops, int low, int high, boolean descending) {
         if (low < high) {
-            int pi = partition(troops, low, high);
-            quickSort(troops, low, pi - 1);
-            quickSort(troops, pi + 1, high);
+            int pi = partition(troops, low, high, descending);
+            quickSort(troops, low, pi - 1, descending);
+            quickSort(troops, pi + 1, high, descending);
         }
     }
 
-    private int partition(List<Troop> troops, int low, int high) {
+    private int partition(List<Troop> troops, int low, int high, boolean descending) {
         Troop pivot = troops.get(high);
         int i = low - 1;
 
         for (int j = low; j < high; j++) {
-            if (troops.get(j).compareTo(pivot) <= 0) {
+            int cmp = troops.get(j).compareTo(pivot);
+            if ((descending && cmp > 0) || (!descending && cmp <= 0)) {
                 i++;
                 swap(troops, i, j);
             }

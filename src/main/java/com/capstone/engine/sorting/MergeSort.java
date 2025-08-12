@@ -7,7 +7,14 @@ import com.capstone.models.troops.Troop;
 public class MergeSort implements ISort {
 
     @Override
-    public List<Troop> sort(List<Troop> troops) {
+    public List<Troop> sort(List<Troop> troops, String orientation) {
+        if (troops.size() <= 1) return new ArrayList<>(troops);
+        boolean descending = "s".equalsIgnoreCase(orientation) || "e".equalsIgnoreCase(orientation);
+        List<Troop> sorted = mergeSort(new ArrayList<>(troops), descending);
+        return sorted;
+    }
+
+    private List<Troop> mergeSort(List<Troop> troops, boolean descending) {
         if (troops.size() <= 1) {
             return new ArrayList<>(troops);
         }
@@ -16,18 +23,19 @@ public class MergeSort implements ISort {
         List<Troop> left = new ArrayList<>(troops.subList(0, mid));
         List<Troop> right = new ArrayList<>(troops.subList(mid, troops.size()));
 
-        left = sort(left);
-        right = sort(right);
+        left = mergeSort(left, descending);
+        right = mergeSort(right, descending);
 
-        return merge(left, right);
+        return merge(left, right, descending);
     }
 
-    private List<Troop> merge(List<Troop> left, List<Troop> right) {
+    private List<Troop> merge(List<Troop> left, List<Troop> right, boolean descending) {
         List<Troop> merged = new ArrayList<>();
         int i = 0, j = 0;
 
         while (i < left.size() && j < right.size()) {
-            if (left.get(i).compareTo(right.get(j)) <= 0) {
+            int cmp = left.get(i).compareTo(right.get(j));
+            if ((descending && cmp > 0) || (!descending && cmp <= 0)) {
                 merged.add(left.get(i++));
             } else {
                 merged.add(right.get(j++));
