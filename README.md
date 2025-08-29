@@ -4,19 +4,23 @@
 
 Para ejecutar el programa debes pasar los parametros en la forma `clave=valor`. A continuacion los ejemplos y explicaciones:
 
-### Ejemplos de ejecucion
 
-- Ejecutar con simbolos numericos para tropas:  
+### Ejemplos de ejecución
+
+- Ejecutar con símbolos numéricos para tropas (orientación norte):
   ```bash
-  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=n u=1,1,2,3,5 f=6
+  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=n o=n u=1,1,2,3,5 f=6
+  ```
 
-- Ejecutar con simbolos  simbolos de caracteres para tropas: 
+- Ejecutar con símbolos de caracteres para tropas (orientación sur):
   ```bash
-  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=c u=1,1,2,3,5 f=6
+  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=c o=s u=1,1,2,3,5 f=6
+  ```
 
-- Ejecutar que genera error parametros invalidos:
+- Ejecutar que genera error por parámetros inválidos:
   ```bash
   java -jar target/legion-1.0-SNAPSHOT.jar a=1 t= r=12345
+  ```
 
 
 ## Parametros
@@ -40,10 +44,17 @@ Para ejecutar el programa debes pasar los parametros en la forma `clave=valor`. 
 
 
 ## Tropas
-| Posicion en `u` | Tropa     | Simbolo (tipo `c`) |
+| Posición en `u` | Tropa     | Símbolo (tipo `c`) |
 | --------------- | --------- | ------------------ |
 | 1               | Commander | C                  |
 | 2               | Medic     | M                  |
-| 3               | Infantry  | I                  |
+| 3               | Tank      | T                  |
 | 4               | Sniper    | S                  |
-| 5               | Tank      | T                  |
+| 5               | Infantry  | I                  |
+
+## EVIDENCIA DE EJECUCION LABORATORIO 7
+
+| Entrada | Salida      |
+| ------ | -------------- |
+| `a=i t=n o=n u=1,1,2,3,5 f=6`    | ![numerico](./src/main/resources/number.png) |
+| `a=i t=c o=s u=1,1,2,3,5 f=6`    | ![character](./src/main/resources/character.png)   |
