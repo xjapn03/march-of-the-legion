@@ -7,25 +7,16 @@ public class TroopFactory {
 
     public static List<Troop> generateTroops(List<Integer> units, String type) {
         if (units == null || units.size() != 5) {
-            throw new IllegalArgumentException("Error: El parametro 'u' debe tener exactamente 5 valores (ej: 2,3,4,1,2).");
+            throw new IllegalArgumentException("Error: El parametro 'u' debe tener exactamente 5 valores (ej: 1,2,5,4,10).");
         }
 
         List<Troop> troops = new ArrayList<>();
 
         for (int i = 0; i < units.get(0); i++) troops.add(new Commander());
         for (int i = 0; i < units.get(1); i++) troops.add(new Medic());
-        for (int i = 0; i < units.get(2); i++) troops.add(new Infantry());
+        for (int i = 0; i < units.get(2); i++) troops.add(new Tank());
         for (int i = 0; i < units.get(3); i++) troops.add(new Sniper());
-        for (int i = 0; i < units.get(4); i++) troops.add(new Tank());
-
-        if ("n".equalsIgnoreCase(type)) {
-            char current = '1';
-            for (Troop troop : troops) {
-                troop.setSymbol(current);
-                current++;
-                if (current > '9') current = '1';
-            }
-        }
+        for (int i = 0; i < units.get(4); i++) troops.add(new Infantry());
 
         return troops;
     }
@@ -40,39 +31,37 @@ public class TroopFactory {
             troopsByType.computeIfAbsent(t.getType(), k -> new ArrayList<>()).add(t);
         }
 
-        if (troopsByType.size() > boardSize) {
-            throw new Exception("No hay suficientes filas para colocar tropas sin mezclar tipos.");
-        }
-
+        int totalRows = boardSize;
         int currentRow = 0;
         Random rand = new Random();
 
         for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
             List<Troop> troopList = entry.getValue();
-
-            if (troopList.size() > boardSize) {
-                throw new Exception("No hay suficiente espacio en la fila para todas las tropas de tipo " + entry.getKey());
+            int placed = 0;
+            while (placed < troopList.size()) {
+                if (currentRow >= totalRows) {
+                    throw new Exception("No hay suficientes filas para colocar todas las tropas de tipo " + entry.getKey());
+                }
+                int troopsInThisRow = Math.min(boardSize, troopList.size() - placed);
+                Set<Integer> usedCols = new HashSet<>();
+                for (int i = 0; i < troopsInThisRow; i++) {
+                    int col;
+                    int attempts = 0;
+                    do {
+                        col = rand.nextInt(boardSize);
+                        attempts++;
+                        if (attempts > 1000) {
+                            throw new Exception("No se pudo asignar posicion sin conflicto para tropas de tipo " + entry.getKey());
+                        }
+                    } while (usedCols.contains(col));
+                    usedCols.add(col);
+                    Troop troop = troopList.get(placed);
+                    troop.setInitialRow(currentRow);
+                    troop.setInitialCol(col);
+                    placed++;
+                }
+                currentRow++;
             }
-
-            Set<Integer> usedCols = new HashSet<>();
-
-            for (Troop troop : troopList) {
-                int col;
-                int attempts = 0;
-                do {
-                    col = rand.nextInt(boardSize);
-                    attempts++;
-                    if (attempts > 1000) {
-                        throw new Exception("No se pudo asignar posicion sin conflicto para tropas de tipo " + entry.getKey());
-                    }
-                } while (usedCols.contains(col));
-                usedCols.add(col);
-
-                troop.setInitialRow(currentRow);
-                troop.setInitialCol(col);
-            }
-
-            currentRow++;
         }
     }
 }

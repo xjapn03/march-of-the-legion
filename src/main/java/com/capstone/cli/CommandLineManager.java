@@ -45,7 +45,7 @@ public class CommandLineManager {
 
     private String validateAndGetType(String value) {
         if (value == null || !VALID_TYPES.contains(value)) {
-            throw new IllegalArgumentException("Error: El valor del parámetro 't' Tipo es invalido. Valores permitidos: " + VALID_TYPES);
+            throw new IllegalArgumentException("Error: El valor del parametro 't' Tipo es invalido. Valores permitidos: " + VALID_TYPES);
         }
         return value;
     }
@@ -55,7 +55,7 @@ public class CommandLineManager {
             return "n";
         }
         if (!VALID_ORIENTATIONS.contains(value)) {
-            throw new IllegalArgumentException("Error: El valor del parametro 'o' Orientación es invalido. Valores permitidos: " + VALID_ORIENTATIONS);
+            throw new IllegalArgumentException("Error: El valor del parametro 'o' Orientacion es invalido. Valores permitidos: " + VALID_ORIENTATIONS);
         }
         return value;
     }
