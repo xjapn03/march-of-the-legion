@@ -46,23 +46,23 @@ public class Battlefield {
                 int row = i, col = j;
                 
                 switch (orientation.toLowerCase()) {
-                    case "s":  // Sur: abajo a arriba, derecha a izquierda
+                    case "s":
                         row = n - 1 - i;
                         col = n - 1 - j;
                         break;
-                    case "e":  // Este: en espiral
+                    case "e":
                         if (i % 2 == 0) {
                             col = j;
                         } else {
                             col = n - 1 - j;
                         }
                         break;
-                    case "w":  // Oeste: en zigzag
+                    case "w":
                         if (i % 2 == 1) {
                             col = n - 1 - j;
                         }
                         break;
-                    case "n":  // Norte: estándar
+                    case "n":
                     default:
                         break;
                 }
@@ -88,21 +88,19 @@ public class Battlefield {
                 int displayRow = i;
                 int displayCol = j;
                 
-                // Aplicar transformación según la orientación
                 switch (orientation.toLowerCase()) {
-                    case "s": // Sur: invertir filas
+                    case "s":
                         displayRow = size - 1 - i;
                         break;
-                    case "e": // Este: invertir columnas
+                    case "e":
                         displayCol = size - 1 - j;
                         break;
-                    case "w": // Oeste: sin cambios
-                    case "n": // Norte: sin cambios
+                    case "w":
+                    case "n":
                     default:
                         break;
                 }
                 
-                // Asegurarse de que las coordenadas estén dentro de los límites
                 if (displayRow >= 0 && displayRow < size && displayCol >= 0 && displayCol < size) {
                     sb.append(grid[displayRow][displayCol]);
                 } else {
