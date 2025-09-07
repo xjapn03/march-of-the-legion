@@ -38,39 +38,74 @@ public class Battlefield {
     public void setFinalPositions(List<Troop> troops, String orientation) {
         clearBattlefield();
         if (orientation == null) orientation = "n";
+        orientation = orientation.toLowerCase();
         int n = size;
-        int index = 0;
-
-        for (int i = 0; i < n && index < troops.size(); i++) {
-            for (int j = 0; j < n && index < troops.size(); j++) {
-                int row = i, col = j;
-                
-                switch (orientation.toLowerCase()) {
-                    case "s":
-                        row = n - 1 - i;
-                        col = n - 1 - j;
-                        break;
-                    case "e":
-                        if (i % 2 == 0) {
-                            col = j;
-                        } else {
-                            col = n - 1 - j;
-                        }
-                        break;
-                    case "w":
-                        if (i % 2 == 1) {
-                            col = n - 1 - j;
-                        }
-                        break;
-                    case "n":
-                    default:
-                        break;
+        
+        // Group troops by type maintaining sorted order
+        Map<String, List<Troop>> troopsByType = new LinkedHashMap<>();
+        for (Troop troop : troops) {
+            troopsByType.computeIfAbsent(troop.getType(), k -> new ArrayList<>()).add(troop);
+        }
+        
+        // Place troops according to orientation
+        if (orientation.equals("s")) { // South orientation: Start from top, each type gets its own row
+            int currentRow = 0;
+            for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
+                List<Troop> typetroops = entry.getValue();
+                int col = 0;
+                for (Troop troop : typetroops) {
+                    if (currentRow < n && col < n) {
+                        grid[currentRow][col] = String.valueOf(troop.getSymbol());
+                        col++;
+                    }
                 }
-
-                if (row >= 0 && row < n && col >= 0 && col < n) {
-                    grid[row][col] = String.valueOf(troops.get(index).getSymbol());
-                    index++;
+                currentRow++;
+                if (currentRow >= n) break;
+            }
+        } 
+        else if (orientation.equals("n")) { // North orientation: Start from bottom, each type gets its own row
+            int currentRow = n - 1;
+            for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
+                List<Troop> typetroops = entry.getValue();
+                int col = 0;
+                for (Troop troop : typetroops) {
+                    if (currentRow >= 0 && col < n) {
+                        grid[currentRow][col] = String.valueOf(troop.getSymbol());
+                        col++;
+                    }
                 }
+                currentRow--;
+                if (currentRow < 0) break;
+            }
+        }
+        else if (orientation.equals("e")) { // East orientation: Start from left, each type gets its own column
+            int currentCol = 0;
+            for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
+                List<Troop> typetroops = entry.getValue();
+                int row = 0;
+                for (Troop troop : typetroops) {
+                    if (row < n && currentCol < n) {
+                        grid[row][currentCol] = String.valueOf(troop.getSymbol());
+                        row++;
+                    }
+                }
+                currentCol++;
+                if (currentCol >= n) break;
+            }
+        }
+        else if (orientation.equals("w")) { // West orientation: Start from right, each type gets its own column
+            int currentCol = n - 1;
+            for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
+                List<Troop> typetroops = entry.getValue();
+                int row = 0;
+                for (Troop troop : typetroops) {
+                    if (row < n && currentCol >= 0) {
+                        grid[row][currentCol] = String.valueOf(troop.getSymbol());
+                        row++;
+                    }
+                }
+                currentCol--;
+                if (currentCol < 0) break;
             }
         }
     }
@@ -88,16 +123,19 @@ public class Battlefield {
                 int displayRow = i;
                 int displayCol = j;
                 
+                // Only apply transformations for specific orientations that need visual rotation
                 switch (orientation.toLowerCase()) {
-                    case "s":
-                        displayRow = size - 1 - i;
-                        break;
                     case "e":
                         displayCol = size - 1 - j;
                         break;
                     case "w":
+                        displayCol = size - 1 - j;
+                        break;
+                    case "s":
                     case "n":
                     default:
+                        // For north and south orientations, show the grid as-is
+                        // The troops are already placed in the correct positions
                         break;
                 }
                 
