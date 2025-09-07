@@ -9,13 +9,11 @@ Para ejecutar el programa debes pasar los parametros en la forma `clave=valor`. 
 
 - Ejecutar con símbolos numéricos para tropas (orientación norte):
   ```bash
-  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=n o=n u=1,1,2,3,5 f=6
-  ```
+  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=n u=1,2,5,5,10 f=10
 
 - Ejecutar con símbolos de caracteres para tropas (orientación sur):
   ```bash
-  java -jar target/legion-1.0-SNAPSHOT.jar a=i t=c o=s u=1,1,2,3,5 f=6
-  ```
+  java -jar target/legion-1.0-SNAPSHOT.jar a=q t=c u=1,2,5,5,10 f=10
 
 - Ejecutar que genera error por parámetros inválidos:
   ```bash
@@ -38,23 +36,22 @@ Para ejecutar el programa debes pasar los parametros en la forma `clave=valor`. 
 | `i`    | Insertion Sort |
 | `b`    | Bubble Sort    |
 | `q`    | Quick Sort     |
-| `h`    | Heap Sort      |
 | `m`    | Merge Sort     |
-| `r`    | Radix Sort     |
 
+
+## Orientacion
+| Clave | Valor      |
+| ------ | -------------- |
+| `s`    | Sur a Norte |
+| `n`    | Norte a Sur    |
+| `e`    | Oeste a Este     |
+| `w`    | Este a Oeste     |
 
 ## Tropas
-| Posición en `u` | Tropa     | Símbolo (tipo `c`) |
-| --------------- | --------- | ------------------ |
-| 1               | Commander | C                  |
-| 2               | Medic     | M                  |
-| 3               | Tank      | T                  |
-| 4               | Sniper    | S                  |
-| 5               | Infantry  | I                  |
-
-## EVIDENCIA DE EJECUCION LABORATORIO 7
-
-| Entrada | Salida      |
-| ------ | -------------- |
-| `a=i t=n o=n u=1,1,2,3,5 f=6`    | ![numerico](./src/main/resources/number.png) |
-| `a=i t=c o=s u=1,1,2,3,5 f=6`    | ![character](./src/main/resources/character.png)   |
+| Posicion en `u` | Tropa     | Simbolo (tipo `c`) | Numero (tipo `n`)
+| --------------- | --------- | ------------------ |------------------
+| 1               | Commander | C                  | 1
+| 2               | Medic     | M                  | 2
+| 3               | Infantry  | I                  | 3
+| 4               | Sniper    | S                  | 4
+| 5               | Tank      | T                  | 5
