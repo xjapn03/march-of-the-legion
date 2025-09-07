@@ -26,42 +26,68 @@ public class TroopFactory {
     }
 
     public static void assignRandomPositions(List<Troop> troops, int boardSize) throws Exception {
-        Map<String, List<Troop>> troopsByType = new LinkedHashMap<>();
+        // Group troops by type maintaining order
+        List<Troop> commanders = new ArrayList<>();
+        List<Troop> medics = new ArrayList<>();
+        List<Troop> tanks = new ArrayList<>();
+        List<Troop> snipers = new ArrayList<>();
+        List<Troop> infantry = new ArrayList<>();
+        
         for (Troop t : troops) {
-            troopsByType.computeIfAbsent(t.getType(), k -> new ArrayList<>()).add(t);
-        }
-
-        int totalRows = boardSize;
-        int currentRow = 0;
-        Random rand = new Random();
-
-        for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
-            List<Troop> troopList = entry.getValue();
-            int placed = 0;
-            while (placed < troopList.size()) {
-                if (currentRow >= totalRows) {
-                    throw new Exception("No hay suficientes filas para colocar todas las tropas de tipo " + entry.getKey());
-                }
-                int troopsInThisRow = Math.min(boardSize, troopList.size() - placed);
-                Set<Integer> usedCols = new HashSet<>();
-                for (int i = 0; i < troopsInThisRow; i++) {
-                    int col;
-                    int attempts = 0;
-                    do {
-                        col = rand.nextInt(boardSize);
-                        attempts++;
-                        if (attempts > 1000) {
-                            throw new Exception("No se pudo asignar posicion sin conflicto para tropas de tipo " + entry.getKey());
-                        }
-                    } while (usedCols.contains(col));
-                    usedCols.add(col);
-                    Troop troop = troopList.get(placed);
-                    troop.setInitialRow(currentRow);
-                    troop.setInitialCol(col);
-                    placed++;
-                }
-                currentRow++;
+            switch (t.getType()) {
+                case "Commander": commanders.add(t); break;
+                case "Medic": medics.add(t); break;
+                case "Tank": tanks.add(t); break;
+                case "Sniper": snipers.add(t); break;
+                case "Infantry": infantry.add(t); break;
             }
+        }
+        
+        // Divide board into sections for each troop type
+        Random rand = new Random();
+        Set<String> usedPositions = new HashSet<>();
+        
+        // Assign positions by type, keeping them somewhat separated
+        assignPositionsForTroopType(commanders, boardSize, 0, 2, usedPositions, rand);
+        assignPositionsForTroopType(medics, boardSize, 2, 4, usedPositions, rand);
+        assignPositionsForTroopType(tanks, boardSize, 4, 6, usedPositions, rand);
+        assignPositionsForTroopType(snipers, boardSize, 6, 8, usedPositions, rand);
+        assignPositionsForTroopType(infantry, boardSize, 8, boardSize, usedPositions, rand);
+    }
+
+    private static void assignPositionsForTroopType(List<Troop> troopList, int boardSize, 
+                                                   int startRow, int endRow, 
+                                                   Set<String> usedPositions, Random rand) throws Exception {
+        if (troopList.isEmpty()) return;
+        
+        // Ensure we don't go out of bounds
+        endRow = Math.min(endRow, boardSize);
+        if (startRow >= boardSize) startRow = boardSize - 1;
+        
+        for (Troop troop : troopList) {
+            int row, col;
+            String position;
+            int attempts = 0;
+            
+            do {
+                // Try preferred rows first, then fallback to any available row
+                if (attempts < 100 && startRow < endRow) {
+                    row = startRow + rand.nextInt(endRow - startRow);
+                } else {
+                    row = rand.nextInt(boardSize);
+                }
+                col = rand.nextInt(boardSize);
+                position = row + "," + col;
+                attempts++;
+                
+                if (attempts > 1000) {
+                    throw new Exception("Error: No se pudo asignar posición para todas las tropas");
+                }
+            } while (usedPositions.contains(position));
+            
+            usedPositions.add(position);
+            troop.setInitialRow(row);
+            troop.setInitialCol(col);
         }
     }
 }

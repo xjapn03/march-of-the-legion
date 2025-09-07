@@ -75,6 +75,20 @@ public abstract class Troop implements Comparable<Troop> {
 
     @Override
     public int compareTo(Troop other) {
-        return Character.compare(this.getSymbol(), other.getSymbol());
+        // Priority order: Commander(1) < Medic(2) < Tank(3) < Sniper(4) < Infantry(5)
+        int thisPriority = getTroopPriority();
+        int otherPriority = other.getTroopPriority();
+        return Integer.compare(thisPriority, otherPriority);
+    }
+
+    private int getTroopPriority() {
+        switch (this.getType()) {
+            case "Commander": return 1;
+            case "Medic": return 2;
+            case "Tank": return 3;
+            case "Sniper": return 4;
+            case "Infantry": return 5;
+            default: return 6;
+        }
     }
 }

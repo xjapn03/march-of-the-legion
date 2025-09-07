@@ -7,11 +7,11 @@ import com.capstone.engine.sorting.*;
 public class Troops {
     private static void printLegend() {
         System.out.println("\nLegend:");
-        System.out.println("C: Commander");
-        System.out.println("M: Medic");
-        System.out.println("T: Tank");
-        System.out.println("S: Sniper");
-        System.out.println("I: Infantry");
+        System.out.println("1 & C: Commander");
+        System.out.println("2 & M: Medic");
+        System.out.println("3 & T: Tank");
+        System.out.println("4 & S: Sniper");
+        System.out.println("5 & I: Infantry");
         System.out.println("*: Empty position");
     }
     public static void main(String[] args) {
@@ -20,14 +20,10 @@ public class Troops {
             ProjectConfig config = cli.parse(args);
 
             Map<String, String> algorithmNames = new HashMap<>();
-            algorithmNames.put("s", "Selection sort");
             algorithmNames.put("b", "Bubble sort");
             algorithmNames.put("i", "Insertion sort");
             algorithmNames.put("m", "Merge sort");
             algorithmNames.put("q", "Quick sort");
-            algorithmNames.put("h", "Heap sort");
-            algorithmNames.put("c", "Counting sort");
-            algorithmNames.put("r", "Radix sort");
 
             Map<String, String> typeNames = new HashMap<>();
             typeNames.put("n", "Number");

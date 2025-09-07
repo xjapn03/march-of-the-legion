@@ -9,8 +9,9 @@ public class MergeSort implements ISort {
     @Override
     public List<Troop> sort(List<Troop> troops, String orientation) {
         if (troops.size() <= 1) return new ArrayList<>(troops);
-        boolean descending = "s".equalsIgnoreCase(orientation) || "e".equalsIgnoreCase(orientation);
-        List<Troop> sorted = mergeSort(new ArrayList<>(troops), descending);
+        // For battlefield placement, all orientations use ascending order
+        // The battlefield handles the placement direction based on orientation
+        List<Troop> sorted = mergeSort(new ArrayList<>(troops), false);
         return sorted;
     }
 
