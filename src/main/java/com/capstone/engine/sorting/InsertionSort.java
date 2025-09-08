@@ -8,8 +8,6 @@ public class InsertionSort implements ISort {
 
     @Override
     public List<Troop> sort(List<Troop> troops, String orientation) {
-        // For battlefield placement, all orientations use ascending order
-        // The battlefield handles the placement direction based on orientation
         List<Troop> sorted = new ArrayList<>(troops);
         int n = sorted.size();
         for (int i = 1; i < n; ++i) {

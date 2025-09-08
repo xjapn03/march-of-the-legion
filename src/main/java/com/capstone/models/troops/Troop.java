@@ -10,8 +10,6 @@ public abstract class Troop implements Comparable<Troop> {
     private int initialRow;
     private int initialCol;
 
-    private String shortName;
-
     public Troop(String type, int strength, int health, int range) {
         this.type = type;
         this.strength = strength;
@@ -52,14 +50,6 @@ public abstract class Troop implements Comparable<Troop> {
         this.initialCol = col;
     }
 
-    public String getShortName() {
-        return shortName;
-    }
-
-    public void setShortName(String shortName) {
-        this.shortName = shortName;
-    }
-
     public char getSymbol() {
         return symbol;
     }
@@ -75,7 +65,6 @@ public abstract class Troop implements Comparable<Troop> {
 
     @Override
     public int compareTo(Troop other) {
-        // Priority order: Commander(1) < Medic(2) < Tank(3) < Sniper(4) < Infantry(5)
         int thisPriority = getTroopPriority();
         int otherPriority = other.getTroopPriority();
         return Integer.compare(thisPriority, otherPriority);

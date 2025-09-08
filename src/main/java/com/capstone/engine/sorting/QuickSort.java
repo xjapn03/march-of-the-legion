@@ -8,8 +8,6 @@ public class QuickSort implements ISort {
 
     @Override
     public List<Troop> sort(List<Troop> troops, String orientation) {
-        // For battlefield placement, all orientations use ascending order
-        // The battlefield handles the placement direction based on orientation
         List<Troop> sorted = new ArrayList<>(troops);
         quickSort(sorted, 0, sorted.size() - 1, false);
         return sorted;

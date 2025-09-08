@@ -26,7 +26,6 @@ public class TroopFactory {
     }
 
     public static void assignRandomPositions(List<Troop> troops, int boardSize) throws Exception {
-        // Group troops by type maintaining order
         List<Troop> commanders = new ArrayList<>();
         List<Troop> medics = new ArrayList<>();
         List<Troop> tanks = new ArrayList<>();
@@ -43,11 +42,9 @@ public class TroopFactory {
             }
         }
         
-        // Divide board into sections for each troop type
         Random rand = new Random();
         Set<String> usedPositions = new HashSet<>();
         
-        // Assign positions by type, keeping them somewhat separated
         assignPositionsForTroopType(commanders, boardSize, 0, 2, usedPositions, rand);
         assignPositionsForTroopType(medics, boardSize, 2, 4, usedPositions, rand);
         assignPositionsForTroopType(tanks, boardSize, 4, 6, usedPositions, rand);
@@ -60,7 +57,6 @@ public class TroopFactory {
                                                    Set<String> usedPositions, Random rand) throws Exception {
         if (troopList.isEmpty()) return;
         
-        // Ensure we don't go out of bounds
         endRow = Math.min(endRow, boardSize);
         if (startRow >= boardSize) startRow = boardSize - 1;
         
@@ -70,7 +66,6 @@ public class TroopFactory {
             int attempts = 0;
             
             do {
-                // Try preferred rows first, then fallback to any available row
                 if (attempts < 100 && startRow < endRow) {
                     row = startRow + rand.nextInt(endRow - startRow);
                 } else {

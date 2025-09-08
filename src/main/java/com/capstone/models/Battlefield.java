@@ -41,14 +41,12 @@ public class Battlefield {
         orientation = orientation.toLowerCase();
         int n = size;
         
-        // Group troops by type maintaining sorted order
         Map<String, List<Troop>> troopsByType = new LinkedHashMap<>();
         for (Troop troop : troops) {
             troopsByType.computeIfAbsent(troop.getType(), k -> new ArrayList<>()).add(troop);
         }
         
-        // Place troops according to orientation
-        if (orientation.equals("s")) { // South orientation: Start from top, each type gets its own row
+        if (orientation.equals("s")) {
             int currentRow = 0;
             for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
                 List<Troop> typetroops = entry.getValue();
@@ -63,7 +61,7 @@ public class Battlefield {
                 if (currentRow >= n) break;
             }
         } 
-        else if (orientation.equals("n")) { // North orientation: Start from bottom, each type gets its own row
+        else if (orientation.equals("n")) { 
             int currentRow = n - 1;
             for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
                 List<Troop> typetroops = entry.getValue();
@@ -78,7 +76,7 @@ public class Battlefield {
                 if (currentRow < 0) break;
             }
         }
-        else if (orientation.equals("e")) { // East orientation: Start from left, each type gets its own column
+        else if (orientation.equals("e")) {
             int currentCol = 0;
             for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
                 List<Troop> typetroops = entry.getValue();
@@ -93,7 +91,7 @@ public class Battlefield {
                 if (currentCol >= n) break;
             }
         }
-        else if (orientation.equals("w")) { // West orientation: Start from right, each type gets its own column
+        else if (orientation.equals("w")) { 
             int currentCol = n - 1;
             for (Map.Entry<String, List<Troop>> entry : troopsByType.entrySet()) {
                 List<Troop> typetroops = entry.getValue();
@@ -123,7 +121,6 @@ public class Battlefield {
                 int displayRow = i;
                 int displayCol = j;
                 
-                // Only apply transformations for specific orientations that need visual rotation
                 switch (orientation.toLowerCase()) {
                     case "e":
                         displayCol = size - 1 - j;
@@ -134,8 +131,6 @@ public class Battlefield {
                     case "s":
                     case "n":
                     default:
-                        // For north and south orientations, show the grid as-is
-                        // The troops are already placed in the correct positions
                         break;
                 }
                 

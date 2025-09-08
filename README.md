@@ -24,7 +24,7 @@ Para ejecutar el programa debes pasar los parametros en la forma `clave=valor`. 
 ## Parametros
 | Parametro | Descripcion                                                                 | Valores permitidos                     | Obligatorio |
 | --------- | --------------------------------------------------------------------------- | -------------------------------------- | ----------- |
-| `a`       | Algoritmo de ordenamiento a usar                                            | `i`, `b`, `q`, `h`, `m`, `r`, `c`, `s` | Si          |
+| `a`       | Algoritmo de ordenamiento a usar                                            | `i`, `b`, `q`, `m` | Si          |
 | `t`       | Tipo de simbolos para representar tropas                                    | `n` (numeros), `c` (caracteres)        | Si          |
 | `u`       | Cantidad de unidades para cada tipo de tropa (5 valores separados por coma) | Enteros positivos, ej: `1,1,2,3,5`     | Si          |
 | `f`       | Tamaño del campo de batalla (lado del tablero cuadrado)                     | Entero entre 5 y 1000                  | Si          |
